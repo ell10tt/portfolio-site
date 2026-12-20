@@ -40,13 +40,19 @@
     .profile h1 { @apply text-2xl font-semibold tracking-wide sm:text-3xl; }
     .role { @apply mt-1 text-sm text-accent sm:text-xl; }
     .role span { opacity: .45; }
-    .documents { @apply mt-5 grid gap-2.5 sm:grid-cols-[.85fr_1fr] lg:w-[32rem] sm:gap-x-5 sm:gap-y-3; }
-    .documents a, .link__button, .close__button {
+    .profile-stack { @apply mt-5 flex max-w-lg flex-wrap gap-2; }
+    .profile-stack li {
+        @apply rounded-md border border-line border-l-2 border-l-accent/75 bg-linear-to-r from-accent/10 to-panel px-3 py-1.5 text-sm;
+    }
+    .link__button, .close__button {
         @apply flex min-h-11 items-center gap-6 rounded border border-[#93959f] bg-panel/40 px-5 py-2 text-sm transition-colors hover:border-accent hover:bg-accent/10;
     }
-    .documents a[download] { @apply border-accent/65; }
-    .documents span { @apply text-xl leading-none; }
-    .documents a[download] span { @apply text-accent; }
+    [data-icon] {
+        @apply size-5 shrink-0 fill-none stroke-current;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
 
     .projects { @apply mx-auto w-[92%] max-w-[1450px] lg:w-4/5; }
     .section-heading { @apply mb-6 flex items-center gap-5; }
@@ -70,13 +76,12 @@
     .tags { @apply flex flex-wrap gap-2; }
     .tags li { @apply rounded border border-[#555761] bg-[#292b32] px-2 py-1 text-xs leading-tight; }
     .dialog__button { @apply mt-1 flex min-h-11 items-center justify-between rounded border border-accent px-5 py-2 text-sm text-accent transition-colors hover:bg-accent hover:text-black; }
-    .dialog__button span { @apply text-xl leading-none; }
 
     .footer { @apply mx-auto mt-9 w-[88%] border-t border-line py-5 text-center text-sm text-muted; }
     .modal__container { @apply grid items-center gap-7 p-5 text-left md:grid-cols-[1.2fr_1fr] md:p-8; }
     .left__container { @apply flex min-w-0 flex-col gap-4; }
     .slide { @apply aspect-[16/10] w-full rounded-md object-contain; }
-    .carousel__button { @apply absolute top-1/2 size-11 -translate-y-1/2 rounded border border-line bg-panel text-3xl text-accent hover:border-accent; }
+    .carousel__button { @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded border border-line bg-panel text-accent hover:border-accent; }
     .glitch-bg { @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden; }
 }
 

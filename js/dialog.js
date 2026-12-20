@@ -22,7 +22,13 @@ document.querySelectorAll('[data-project]').forEach((button) => {
         const project = projects[projectId];
 
         dialog.querySelector('#dialog-title').textContent = project.title;
-        dialog.querySelector('#dialog-description').textContent = project.description;
+        const description = dialog.querySelector('#dialog-description');
+        description.replaceChildren();
+        for (const text of project.description) {
+            const paragraph = document.createElement('p');
+            paragraph.textContent = text;
+            description.append(paragraph);
+        }
         dialog.querySelector('#demo-link').href = project.demo;
         dialog.querySelector('#repository-link').href = project.repository;
         showSlide(0);

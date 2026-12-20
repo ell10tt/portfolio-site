@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="./css/input.css">
 
+    <script type="module" src="./js/icons.js"></script>
     <script type="module" src="./js/dialog.js"></script>
 
     <title>Vladyslav Serikov: Portfolio</title>
@@ -35,12 +36,19 @@
             <div>
                 <h1 id="profile-name">Vladyslav_Serikov</h1>
                 <p class="role">Front-end_Developer_Student //<span aria-hidden="true">_</span></p>
-                <div class="documents">
-                    <a href="./assets/CV_Vladyslav_Serikov.pdf" download="Vladyslav_Serikov_CV.pdf"><span aria-hidden="true">⤓</span>Download_CV</a>
-                    <a href="./assets/Cover_Letter_Vladyslav_Serikov.pdf" download="Vladyslav_Serikov_Cover_Letter.pdf"><span aria-hidden="true">⇩</span>Download_Cover_Letter</a>
-                    <a href="./assets/CV_Vladyslav_Serikov.pdf" target="_blank" rel="noopener"><span aria-hidden="true">↗</span>Show_CV</a>
-                    <a href="./assets/Cover_Letter_Vladyslav_Serikov.pdf" target="_blank" rel="noopener"><span aria-hidden="true">↗</span>Show_Cover_Letter</a>
-                </div>
+                <ul class="profile-stack" aria-label="Tech stack">
+                    <li>JavaScript</li>
+                    <li>TypeScript</li>
+                    <li>React</li>
+                    <li>Next.js</li>
+                    <li>Supabase</li>
+                    <li>HTML</li>
+                    <li>CSS</li>
+                    <li>Tailwind CSS</li>
+                    <li>Bootstrap</li>
+                    <li>Vite</li>
+                    <li>Git</li>
+                </ul>
             </div>
         </section>
 
@@ -59,7 +67,7 @@
                         <li>JavaScript</li>
                         <li>Tailwind CSS</li>
                     </ul>
-                    <button class="dialog__button" data-project="social-app" aria-haspopup="dialog" aria-label="More info about Social App">More info <span aria-hidden="true">→</span></button>
+                    <button class="dialog__button" data-project="social-app" aria-haspopup="dialog" aria-label="More info about Social App">More info <svg data-icon="arrowRight" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
 
                 </article>
 
@@ -73,7 +81,7 @@
                         <li>TypeScript</li>
                         <li>Tailwind CSS</li>
                     </ul>
-                    <button class="dialog__button" data-project="allstore" aria-haspopup="dialog" aria-label="More info about AllStore">More info <span aria-hidden="true">→</span></button>
+                    <button class="dialog__button" data-project="allstore" aria-haspopup="dialog" aria-label="More info about AllStore">More info <svg data-icon="arrowRight" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
 
                 </article>
 
@@ -86,7 +94,7 @@
                         <li>Bootstrap</li>
                         <li>Vite</li>
                     </ul>
-                    <button class="dialog__button" data-project="bidsy" aria-haspopup="dialog" aria-label="More info about Bidsy">More info <span aria-hidden="true">→</span></button>
+                    <button class="dialog__button" data-project="bidsy" aria-haspopup="dialog" aria-label="More info about Bidsy">More info <svg data-icon="arrowRight" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
 
                 </article>
             </div>
@@ -99,8 +107,8 @@
                 <figure>
                     <div class="relative">
                         <img class="slide" alt="">
-                        <button class="carousel__button left-0" data-prev aria-label="Previous screenshot">‹</button>
-                        <button class="carousel__button right-0" data-next aria-label="Next screenshot">›</button>
+                        <button class="carousel__button left-0" data-prev aria-label="Previous screenshot"><svg data-icon="previous" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+                        <button class="carousel__button right-0" data-next aria-label="Next screenshot"><svg data-icon="next" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
                     </div>
                     <figcaption class="mt-2 text-center text-sm text-neutral-300" data-caption aria-live="polite"></figcaption>
                 </figure>
@@ -112,7 +120,7 @@
             <div class="flex flex-col justify-between gap-8">
                 <div>
                     <h3 id="dialog-title" class="mb-3 text-xl font-bold"></h3>
-                    <p class="leading-relaxed text-neutral-200" id="dialog-description"></p>
+                    <div class="space-y-4 leading-relaxed text-neutral-200" id="dialog-description"></div>
                 </div>
                 <button class="close__button self-end" data-close autofocus>CLOSE WINDOW</button>
             </div>
