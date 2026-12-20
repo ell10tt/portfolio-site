@@ -1,0 +1,117 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@theme {
+    --color-accent: #ff901e;
+    --color-line: #41434e;
+    --color-panel: #191b22;
+    --color-muted: #afb1bc;
+}
+
+@layer base {
+    body {
+        @apply isolate min-h-screen bg-[#101117] font-mono text-[#f5f5f8];
+        background-image: linear-gradient(#ffffff01 1px, transparent 1px),
+            linear-gradient(90deg, #ffffff01 1px, transparent 1px);
+        background-size: 18px 18px;
+    }
+    b { @apply text-accent; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog { @apply fixed inset-0 m-auto max-h-[90dvh] w-[min(94%,65rem)] overflow-auto rounded-lg border border-line bg-panel text-white; }
+    dialog::backdrop { background: #06070bcc; backdrop-filter: blur(5px); }
+}
+
+@layer components {
+    .header { @apply border-b border-line bg-panel/70; }
+    .header-inner { @apply mx-auto flex min-h-14 w-[88%] flex-wrap items-center justify-between gap-x-8 gap-y-1 py-2; }
+    .brand { @apply flex items-center gap-3 text-lg; }
+    .brand small { @apply ml-2 rounded border border-line bg-panel px-2 text-sm font-bold text-accent; }
+    nav { @apply flex items-center gap-3 text-sm sm:gap-7; }
+    nav a { @apply border-b-2 border-transparent px-1 py-2 hover:text-accent; }
+    nav a[href="#projects"] { @apply border-accent; }
+    body:has(#about:target) nav a[href="#projects"], body:target nav a[href="#projects"] { border-color: transparent; }
+    body:has(#about:target) nav a[href="#about"], body:target nav a[href="#home"] { @apply border-accent; }
+
+    .profile { @apply mx-auto flex w-fit max-w-[94%] flex-col items-center justify-center gap-5 pt-6 pb-4 sm:flex-row sm:gap-8; }
+    .portrait { @apply shrink-0 rounded-xl border border-line border-b-accent/70 bg-[#111217] p-1.5; }
+    .portrait img { @apply h-40 w-40 rounded-lg object-cover lg:h-[188px] lg:w-[178px]; }
+    .profile h1 { @apply text-2xl font-semibold tracking-wide sm:text-3xl; }
+    .role { @apply mt-1 text-sm text-accent sm:text-xl; }
+    .role span { opacity: .45; }
+    .documents { @apply mt-5 grid gap-2.5 sm:grid-cols-[.85fr_1fr] lg:w-[32rem] sm:gap-x-5 sm:gap-y-3; }
+    .documents a, .link__button, .close__button {
+        @apply flex min-h-11 items-center gap-6 rounded border border-[#93959f] bg-panel/40 px-5 py-2 text-sm transition-colors hover:border-accent hover:bg-accent/10;
+    }
+    .documents a[download] { @apply border-accent/65; }
+    .documents span { @apply text-xl leading-none; }
+    .documents a[download] span { @apply text-accent; }
+
+    .projects { @apply mx-auto w-[92%] max-w-[1450px] lg:w-4/5; }
+    .section-heading { @apply mb-6 flex items-center gap-5; }
+    .section-heading h2 { @apply text-2xl font-semibold; }
+    .section-heading small { @apply text-xs text-muted; }
+    .heading-rule { @apply h-px grow bg-accent/55; }
+    .project-grid { @apply grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-[2vw]; }
+    .work__card {
+        @apply relative flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-[clamp(14px,1.05vw,20px)] shadow-lg;
+        background-image: linear-gradient(135deg, #ffffff03, transparent 65%);
+    }
+    .work__card::before {
+        content: "";
+        @apply pointer-events-none absolute top-0.5 left-0.5 h-5 w-7 rounded-tl-md border-t-2 border-l-2 border-accent;
+    }
+    .preview-frame { @apply overflow-hidden rounded-lg; }
+    .preview { @apply aspect-[2.42] w-full object-cover object-top; }
+    .work__card > h3 { @apply text-lg font-bold; }
+    .work__card > h3 b { @apply ml-1; }
+    .summary { @apply grow text-sm leading-relaxed text-neutral-200; }
+    .tags { @apply flex flex-wrap gap-2; }
+    .tags li { @apply rounded border border-[#555761] bg-[#292b32] px-2 py-1 text-xs leading-tight; }
+    .dialog__button { @apply mt-1 flex min-h-11 items-center justify-between rounded border border-accent px-5 py-2 text-sm text-accent transition-colors hover:bg-accent hover:text-black; }
+    .dialog__button span { @apply text-xl leading-none; }
+
+    .footer { @apply mx-auto mt-9 w-[88%] border-t border-line py-5 text-center text-sm text-muted; }
+    .modal__container { @apply grid items-center gap-7 p-5 text-left md:grid-cols-[1.2fr_1fr] md:p-8; }
+    .left__container { @apply flex min-w-0 flex-col gap-4; }
+    .slide { @apply aspect-[16/10] w-full rounded-md object-contain; }
+    .carousel__button { @apply absolute top-1/2 size-11 -translate-y-1/2 rounded border border-line bg-panel text-3xl text-accent hover:border-accent; }
+    .glitch-bg { @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .glitch-bg::before, .glitch-bg::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        height: 12px;
+        opacity: 0;
+        background: #ff891311;
+        border-top: 1px solid #ff891326;
+        animation: glitch-band 8s steps(1, end) infinite;
+    }
+    .glitch-bg::after {
+        height: 3px;
+        background: #ffffff0c;
+        animation-duration: 11s;
+        animation-delay: -3s;
+    }
+    .preview { transition: transform 340ms cubic-bezier(.2,.75,.3,1); }
+    @media (hover: hover) {
+        .work__card:hover .preview { transform: scale(1.055); }
+    }
+    dialog[open] { animation: open-window 180ms ease-out; }
+}
+
+@keyframes glitch-band {
+    0%, 21%, 71%, 100% { opacity: 0; }
+    18% { transform: translateY(24vh); opacity: .85; }
+    20% { transform: translateY(25vh); opacity: .4; }
+    69% { transform: translateY(77vh); opacity: .7; }
+}
+
+@keyframes open-window {
+    from { opacity: 0; transform: scale(.985); }
+    to { opacity: 1; transform: scale(1); }
+}

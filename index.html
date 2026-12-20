@@ -4,305 +4,123 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="shortcut icon" href="./img/Logo.svg" type="image/x-icon">
+    <link rel="shortcut icon" href="./img/Logo.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/input.css">
 
-    <link rel="stylesheet" href="./css/styles.css">
+    <script type="module" src="./js/dialog.js"></script>
 
-    <script defer src="./js/dialog.js"></script>
-    <script defer src="./js/animate-bkg.js"></script>
     <title>Vladyslav Serikov: Portfolio</title>
 </head>
-<body>
-    <canvas id="glitch__bg"></canvas>
+<body id="home">
+    <div class="glitch-bg" aria-hidden="true"></div>
 
     <header class="header">
-        <h1 class="heading">// OS_PORTFOLIO_V1.0 //</h1>
+        <div class="header-inner">
+            <a class="brand" href="#home"><b>//</b> PORTFOLIO_OS <small>v1.5</small></a>
+            <nav aria-label="Main navigation">
+                <a href="#home"><b>//</b> Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="https://github.com/ell10tt">Contact</a>
+            </nav>
+        </div>
     </header>
 
-    <main class="main">
-        <section class="profile__section">
-            <div class="picture__container">
-                <img class="profile__photo" src="./img/profile-picture.jpg" alt="Profile picture">
+    <main>
+        <section id="about" class="profile" aria-labelledby="profile-name">
+            <div class="portrait">
+                <img src="./img/profile-picture.jpg" alt="Vladyslav Serikov">
             </div>
-
-            <div class="info__container">
-                <h2 class="profile__name">Vladyslav_Serikov</h2>
-
-                <p class="role__name">Front-end_Developer_Student //</p>
-
-                <div class="cv__buttons__container">
-                    <div class="cv__buttons">
-                        <a class="profile__button" href="./assets/CV_Vladyslav_Serikov.pdf" target="_blank">Show_CV</a>
-
-                        <a class="profile__button" href="./assets/CV_Vladyslav_Serikov.pdf" download="Vladyslav_Serikov_CV.pdf">Download_CV</a>
-                    </div>
-
-                    <div class="letter__buttons">
-                        <a class="profile__button" href="./assets/Cover_Letter_Vladyslav_Serikov.pdf" target="_blank">Show_Cover_Letter</a>
-
-                        <a class="profile__button" href="./assets/Cover_Letter_Vladyslav_Serikov.pdf" download="Cover_Letter_Vladyslav_Serikov.pdf">Download_Cover_Letter</a>
-                    </div>
+            <div>
+                <h1 id="profile-name">Vladyslav_Serikov</h1>
+                <p class="role">Front-end_Developer_Student //<span aria-hidden="true">_</span></p>
+                <div class="documents">
+                    <a href="./assets/CV_Vladyslav_Serikov.pdf" download="Vladyslav_Serikov_CV.pdf"><span aria-hidden="true">⤓</span>Download_CV</a>
+                    <a href="./assets/Cover_Letter_Vladyslav_Serikov.pdf" download="Vladyslav_Serikov_Cover_Letter.pdf"><span aria-hidden="true">⇩</span>Download_Cover_Letter</a>
+                    <a href="./assets/CV_Vladyslav_Serikov.pdf" target="_blank" rel="noopener"><span aria-hidden="true">↗</span>Show_CV</a>
+                    <a href="./assets/Cover_Letter_Vladyslav_Serikov.pdf" target="_blank" rel="noopener"><span aria-hidden="true">↗</span>Show_Cover_Letter</a>
                 </div>
             </div>
         </section>
 
-        <section class="portfolio__section">
-            <div class="work__card">
-                <img src="./img/screenshots/rainydays-screen.png" alt="">
-
-                <h3>// Project_Rainy_Days //</h3>
-
-                <p>Stack: HTML, CSS</p>
-
-                <p>Responsive e-commerce website built with semantic HTML and modern CSS</p>
-
-                <button class="dialog__button" data-target="modal__1">
-                    MORE INFO
-                </button>
-
-                <dialog class="modal__window" id="modal__1">
-                    <div class="modal__container">
-                        <div class="left__container">
-                            <button class="carousel__button prev__slide">
-                                <img class="carousel__icon" src="./img/icons/arrow-left-icon.svg" alt="">
-                            </button>
-
-                            <img class="slide active" src="./img/screenshots/rainydays-screen.png" 
-                            alt="Project Screenshoot">
-                            <img class="slide" src="./img/screenshots/rainydays-screen-1.png" 
-                            alt="Project Screenshoot">
-                            <img class="slide" src="./img/screenshots/rainydays-screen-2.png" 
-                            alt="Project Screenshoot">
-                            
-                            <button class="carousel__button next__slide">
-                                <img class="carousel__icon" src="./img/icons/arrow-right-icon.svg" alt="">
-                            </button>
-                            <div class="buttons__container">
-                                <a class="link__button" 
-                                href="https://ell10tt.github.io/html-css-vladyslav-serikov/">
-                                Live Demo
-                            </a>
-    
-                                <a class="link__button" href="https://github.com/ell10tt/html-css-vladyslav-serikov">
-                                    Repository Link
-                                </a>
-                            </div>
-                        </div>
-    
-                        <div class="right__container">
-                            <div class="text__container">
-                                <h3>// Rainy_Days</h3>
-
-                                <p>
-                                    Rainy Days is a responsive multi-page 
-                                    e-commerce website built entirely with 
-                                    pure HTML and CSS, based on a previously 
-                                    created Figma design.
-                                </p>
-    
-                                <p>The goal of this project was to translate a 
-                                    finished design into a fully functional website 
-                                    while following best practices for semantic markup, 
-                                    responsiveness, and accessibility. The site includes 
-                                    navigation between all pages defined in the original 
-                                    site architecture and adapts smoothly to different screen 
-                                    sizes without horizontal scrolling.
-                                </p>
-    
-                                <p>
-                                    Flexbox and CSS Grid were used to create flexible layouts, 
-                                    while media queries ensure consistent behavior across devices. 
-                                    Accessibility and quality were key priorities: semantic HTML5 elements, 
-                                    proper alt text, sufficient color contrast, and WCAG-friendly structure were 
-                                    applied throughout the project. The codebase follows DRY principles, is cleanly 
-                                    formatted, and validated using HTML and accessibility validation tools.
-                                </p>
-    
-                                <p>
-                                    The website is deployed on GitHub 
-                                    Pages and tested across major browsers 
-                                    and devices using Developer Tools.
-                                </p>
-                            </div>
-                            <button class="close__dialog__button">
-                                CLOSE WINDOW
-                            </button>
-                        </div>
-                    </div>
-                </dialog>
+        <section id="projects" class="projects" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <h2 id="projects-title"><b>//</b> Projects</h2>
+                <span class="heading-rule" aria-hidden="true"></span>
+                <small>[ 3 items ]</small>
             </div>
+            <div class="project-grid">
+                <article class="work__card">
+                    <div class="preview-frame"><img class="preview" src="./img/screenshots/social-app-0.png" alt="Social App welcome page" width="1920" height="910"></div>
+                    <h3>Project_Social_App <b>//</b></h3>
+                    <p class="summary">Share an update or search the feed for a post. Open someone's profile to read their other posts or follow them.</p>
+                    <ul class="tags" aria-label="Technologies">
+                        <li>JavaScript</li>
+                        <li>Tailwind CSS</li>
+                    </ul>
+                    <button class="dialog__button" data-project="social-app" aria-haspopup="dialog" aria-label="More info about Social App">More info <span aria-hidden="true">→</span></button>
 
-            <div class="work__card">
-                <img src="./img/screenshots/museum-screen.png" alt="">
+                </article>
 
-                <h3>// Project_Community_Science_Museum //</h3>
+                <article class="work__card">
+                    <div class="preview-frame"><img class="preview" src="./img/screenshots/allstore-0.png" alt="AllStore product catalog" width="1899" height="910"></div>
+                    <h3>Project_AllStore <b>//</b></h3>
+                    <p class="summary">Browse products by price or rating and check the reviews. Add a few items to the cart to try the demo checkout.</p>
+                    <ul class="tags" aria-label="Technologies">
+                        <li>Next.js</li>
+                        <li>React</li>
+                        <li>TypeScript</li>
+                        <li>Tailwind CSS</li>
+                    </ul>
+                    <button class="dialog__button" data-project="allstore" aria-haspopup="dialog" aria-label="More info about AllStore">More info <span aria-hidden="true">→</span></button>
 
-                <p>Stack: HTML, CSS</p>
+                </article>
 
-                <p>Interactive, responsive museum website built with semantic HTML and CSS</p>
+                <article class="work__card">
+                    <div class="preview-frame"><img class="preview" src="./img/screenshots/bidsy-0.png" alt="Bidsy auction homepage" width="1903" height="908"></div>
+                    <h3>Project_Bidsy <b>//</b></h3>
+                    <p class="summary">Visitors can search auctions and see which listings close soon. Members can bid with credits or put their own items up for auction.</p>
+                    <ul class="tags" aria-label="Technologies">
+                        <li>JavaScript</li>
+                        <li>Bootstrap</li>
+                        <li>Vite</li>
+                    </ul>
+                    <button class="dialog__button" data-project="bidsy" aria-haspopup="dialog" aria-label="More info about Bidsy">More info <span aria-hidden="true">→</span></button>
 
-                <button class="dialog__button" data-target="modal__2">
-                    MORE INFO
-                </button>
-
-                <dialog class="modal__window" id="modal__2">
-                    <div class="modal__container">
-                        <div class="left__container">
-                            <button class="carousel__button prev__slide">
-                                <img class="carousel__icon" src="./img/icons/arrow-left-icon.svg" alt="">
-                            </button>
-
-                            <img class="slide active" src="./img/screenshots/museum-screen.png" alt="Project Screenshoot">
-                            <img class="slide" src="./img/screenshots/museum-screen-1.png" alt="Project Screenshoot">
-                            <img class="slide" src="./img/screenshots/museum-screen-2.png" alt="Project Screenshoot">
-                            
-                            <button class="carousel__button next__slide">
-                                <img class="carousel__icon" src="./img/icons/arrow-right-icon.svg" alt="">
-                            </button>
-                            <div class="buttons__container">
-                                <a class="link__button" href="https://ell10tt.github.io/Semester-Project/">
-                                    Live Demo
-                                </a>
-    
-                                <a class="link__button" href="https://github.com/ell10tt/Semester-Project">
-                                    Repository Link
-                                </a>
-                            </div>
-                        </div>
-    
-                        <div class="right__container">
-                            <div class="text__container">
-                                <h3>// Community_Science_Museum</h3>
-
-                                <p>
-                                    The Community Science Museum project is a responsive, 
-                                    multi-page website designed to promote an interactive 
-                                    science museum for children and families.
-                                </p>
-    
-                                <p>
-                                    The project focuses on creating an engaging and accessible 
-                                    user experience for a young target audience (ages 7–15) while 
-                                    maintaining clear information architecture and intuitive navigation. 
-                                    The website was planned and developed from start to finish, including 
-                                    project planning, design decisions, and implementation.
-                                </p>
-    
-                                <p>
-                                    The site was built with semantic HTML and DRY CSS, using modern 
-                                    techniques to ensure responsive layouts and WCAG-compliant accessibility 
-                                    across devices.
-                                </p>
-    
-                                <p>
-                                    Performance and SEO were considered through optimized images, 
-                                    proper meta tags, and cross-device testing.
-                                </p>
-
-                                <p>
-                                    This project demonstrates the ability to plan, design, and develop a complete 
-                                    static website that balances visual appeal, accessibility, performance, and usability.
-                                </p>
-                            </div>
-                            <button class="close__dialog__button">
-                                CLOSE WINDOW
-                            </button>
-                        </div>
-                    </div>
-                </dialog>
-            </div>
-
-            <div class="work__card">
-            <img src="./img/screenshots/gamehub-screen.png" alt="">
-                <h3>// Project_GameHub //</h3>
-
-                <p>Stack: HTML, CSS, JS, REST API</p>
-
-                <p>JavaScript-powered online game store consuming a public API</p>
-
-                <button class="dialog__button" data-target="modal__3">
-                    MORE INFO
-                </button>
-
-                <dialog class="modal__window" id="modal__3">
-                    <div class="modal__container">
-                        <div class="left__container">
-                            <button class="carousel__button prev__slide">
-                                <img class="carousel__icon" src="./img/icons/arrow-left-icon.svg" alt="">
-                            </button>
-
-                            <img class="slide active" src="./img/screenshots/gamehub-screen.png" alt="Project Screenshoot">
-                            <img class="slide" src="./img/screenshots/gamehub-screen-1.png" alt="Project Screenshoot">
-                            <img class="slide" src="./img/screenshots/gamehub-screen-2.png" alt="Project Screenshoot">
-
-                            <button class="carousel__button next__slide">
-                                <img class="carousel__icon" src="./img/icons/arrow-right-icon.svg" alt="">
-                            </button>
-
-                            <div class="buttons__container">
-                                <a class="link__button" href="https://ell10tt.github.io/JS1-Serikov-Vladyslav/">
-                                    Live Demo
-                                </a>
-    
-                                <a class="link__button" href="https://github.com/ell10tt/JS1-Serikov-Vladyslav">
-                                    Repository Link
-                                </a>
-                            </div>
-                        </div>
-    
-                        <div class="right__container">
-                            <div class="text__container">
-                                <h3>// GameHub</h3>
-
-                                <p>
-                                    GameHub is an interactive online game store built with 
-                                    JavaScript that consumes a public API to dynamically display 
-                                    products and manage a shopping cart.
-                                </p>
-                                
-                                <p>
-                                    The project focuses on working with asynchronous JavaScript, 
-                                    API integration, and client-side state management. Product data is 
-                                    fetched from the GameHub API and rendered dynamically on the homepage, 
-                                    with filtering options by category and genre. Each product has a dedicated 
-                                    detail page, allowing users to explore more information before adding items 
-                                    to the basket.
-                                </p>
-    
-                                <p>
-                                    The shopping cart functionality allows users to add and remove products, 
-                                    view a cart summary on the checkout page, and complete the flow with an 
-                                    order confirmation screen. All data is handled dynamically, with no hardcoded 
-                                    product information.
-                                </p>
-                                
-                                <p>
-                                    Error handling and loading indicators were implemented to ensure a clear and user-friendly 
-                                    experience during API requests. Asynchronous operations are handled using async/await, and 
-                                    the interface was tested to ensure functionality and accessibility across pages.
-                                </p>
-
-                                <p>
-                                    This project demonstrates practical use of JavaScript for building interactive web applications, 
-                                    including API consumption, dynamic DOM manipulation, and basic e-commerce logic.
-                                </p>
-                            </div>
-                            <button class="close__dialog__button">
-                                CLOSE WINDOW
-                            </button>
-                        </div>
-                    </div>
-                </dialog>
+                </article>
             </div>
         </section>
     </main>
 
+    <dialog id="project-dialog" aria-labelledby="dialog-title">
+        <div class="modal__container">
+            <div class="left__container">
+                <figure>
+                    <div class="relative">
+                        <img class="slide" alt="">
+                        <button class="carousel__button left-0" data-prev aria-label="Previous screenshot">‹</button>
+                        <button class="carousel__button right-0" data-next aria-label="Next screenshot">›</button>
+                    </div>
+                    <figcaption class="mt-2 text-center text-sm text-neutral-300" data-caption aria-live="polite"></figcaption>
+                </figure>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a class="link__button" id="demo-link">Live Demo</a>
+                    <a class="link__button" id="repository-link">Repository Link</a>
+                </div>
+            </div>
+            <div class="flex flex-col justify-between gap-8">
+                <div>
+                    <h3 id="dialog-title" class="mb-3 text-xl font-bold"></h3>
+                    <p class="leading-relaxed text-neutral-200" id="dialog-description"></p>
+                </div>
+                <button class="close__button self-end" data-close autofocus>CLOSE WINDOW</button>
+            </div>
+        </div>
+    </dialog>
+
     <footer class="footer">
-        <p>// Created_By_Vladyslav_Serikov //</p>
+        <p><b>//</b> Created_By_Vladyslav_Serikov <b>//</b></p>
     </footer>
 </body>
 </html>
